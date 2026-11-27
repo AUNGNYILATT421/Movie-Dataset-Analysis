@@ -1,58 +1,114 @@
-# Netflix Data Analysis Project
+# Netflix Movie Dataset Analysis
 
-Welcome to the GitHub repository for my Netflix data analysis project. This project provides insights into various aspects of Netflix content, including movie series, industry professionals, and regional trends. Here's an overview of the project structure:
+An interactive Excel dashboard that explores the Netflix catalogue through ratings, awards, box office earnings, and the people and places behind each title.
 
-## Table of Contents
+**Author:** aungnyilatt
+**Tools:** Microsoft Excel (Power Query, PivotTables, PivotCharts, Slicers)
 
-1. [Dashboard](#dashboard)
-2. [Industry Professionals](#industry-professionals)
-3. [Regions](#regions)
+---
 
-### Dashboard
+## Project Goal
 
-The **Dashboard** section provides a comprehensive overview of Netflix content. It includes various key metrics and statistics, such as:
+I wanted to answer a few simple questions about Netflix content:
 
-- Movie Series Analysis
-- Yearly Revenue
-- Trailer Sites Engagement
-- Running Time
+- What kind of content dominates the platform: movies or series, short or long?
+- Which actors, directors, writers and production houses stand out?
+- Which genres, languages and countries perform best by score, awards or box office?
+- How does performance change across months and years?
 
-This section serves as a high-level summary of Netflix's content landscape.
+To answer them, I cleaned and reshaped the raw data in Excel and built a three-page dashboard that can be filtered by **year** and by **metric**.
+
+## Headline Numbers
+
+| Metric            | Value            |
+| ----------------- | ---------------- |
+| Total Box Office  | $183,048,944,137 |
+| Awards Received   | 53,244           |
+| Award Nominations | 107,125          |
+| Titles Analysed   | 15,480           |
+
+## How I Built It
+
+1. **Data cleaning:** I removed duplicates, fixed data types, and split multi-value fields (genres, languages, countries, actors, directors, writers) into one row per value.
+2. **Reshaping with Power Query:** I unpivoted the score columns (IMDb, Rotten Tomatoes, Metacritic, Hidden Gem, awards, box office, votes) into a single `Category` / `Data` pair, so one chart can switch between metrics.
+3. **Analysis:** I built a separate PivotTable for each dimension (genre, language, country, runtime, rating, trailer site, director, writer, actor, production house, monthly revenue).
+4. **Dashboard:** I linked every PivotChart to shared **Category** and **Year** slicers, and added navigation buttons between the three pages.
+
+## Dashboard Pages
+
+### 1. Dashboard: Overview
+
+A high-level summary of the catalogue:
+
+- Movies vs. series split
+- Runtime distribution
+- Trailer hosting sites
+- Monthly revenue trend
+
 ![Dashboard](images/dashboard.png)
 
-### Industry Professionals
+### 2. Industry Professionals
 
-The **Industry Professionals** section focuses on the people and production houses behind Netflix content. It provides insights into:
+The people and studios behind the content:
 
-- Production Houses
-- Actors
-- Directors
-- Writers
+- Top 10 production houses
+- Top 10 actors
+- Top 10 directors
+- Top 10 writers
 
-This section explores the key contributors to Netflix's vast library of movies and series.
 ![Industry Professionals](images/industry-professionals.png)
 
-### Regions
+### 3. Regions
 
-The **Regions** section delves into the geographic and cultural aspects of Netflix content, covering:
+Where the content comes from and who it is made for:
 
-- Genres
-- Countries
-- Languages
-- Rating Time
-
-In this section, you can explore the regional diversity and preferences within Netflix's content.
+- Top 10 genres
+- Top 10 languages
+- Top 10 countries
+- Content rating breakdown
 
 ![Regions](images/regions.png)
 
-### Additional Insights
+## Metrics You Can Switch Between
 
-Apart from the main sections, the project also includes in-depth analyses of various content attributes. These are available for the top ten Netflix content items in the following categories:
+Every Top 10 chart responds to the **Category** slicer, so you can rank by:
 
-- Box Office Performance
-- Award Nominations
+- Box Office
 - Awards Received
-- IMDb Scores
+- Awards Nominated For
+- IMDb Score
 - IMDb Votes
-- Rotten Tomatoes Scores
-- Hidden Gem Scores
+- Rotten Tomatoes Score
+- Metacritic Score
+- Hidden Gem Score
+
+## Some Things I Noticed
+
+- Movies make up almost the entire catalogue; series are only a small share.
+- Most titles run between 1 and 2 hours.
+- Nearly all trailers are hosted on YouTube rather than Vimeo.
+- English is by far the most common language, followed by Spanish, French and Japanese.
+- Ranked by Metacritic score for 2016, Hayao Miyazaki is the top director and the top writer.
+
+## Workbook Structure
+
+| Sheet                                                                                 | Purpose                            |
+| ------------------------------------------------------------------------------------- | ---------------------------------- |
+| `Dashboard`, `Industry Professionals`, `Regions`                                      | The interactive dashboard pages    |
+| `Pivot Table`                                                                         | Supporting PivotTables             |
+| `Genre`, `Language`, `Country`, `Movies_Series`, `Run Time`, `Rating`, `Trailer Site` | Cleaned data for each dimension    |
+| `Director`, `Writer`, `Actors`, `Production House`                                    | Cleaned data on people and studios |
+| `Yearly Revenue`                                                                      | Monthly and yearly revenue data    |
+| `Data Source`                                                                         | The full cleaned dataset           |
+
+## How to Use
+
+1. Download `netflix-rotten-tomatoes-metacritic-imdb-analysis.xlsx`.
+2. Open it in Microsoft Excel (desktop version recommended for slicers and Power Query).
+3. Use the buttons at the top to move between pages, and the **Category** and **Year** slicers to filter.
+
+## Data Source
+
+The dataset is the public _Netflix Rotten Tomatoes Metacritic IMDB_ dataset from Kaggle.
+
+---
